@@ -6,15 +6,31 @@ import { cn } from "@/lib/utils";
 import {
     LayoutDashboard,
     Package,
-    ArrowLeftRight,
+    ArrowRightLeft,
     Settings,
 } from "lucide-react";
 
 const navigation = [
-    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Assets", href: "/dashboard/assets", icon: Package },
-    { name: "Operations", href: "/dashboard/operations", icon: ArrowLeftRight },
-    { name: "Settings", href: "/dashboard/settings", icon: Settings },
+    {
+        name: "Dashboard",
+        href: "/dashboard",
+        icon: LayoutDashboard,
+    },
+    {
+        name: "Assets",
+        href: "/dashboard/assets",
+        icon: Package,
+    },
+    {
+        name: "Operations",
+        href: "/dashboard/operations",
+        icon: ArrowRightLeft,
+    },
+    {
+        name: "Settings",
+        href: "/dashboard/settings",
+        icon: Settings,
+    },
 ];
 
 export function Sidebar() {
@@ -22,39 +38,47 @@ export function Sidebar() {
 
     return (
         <div className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0">
-            <div className="flex flex-col flex-grow border-r border-gray-200 bg-white overflow-y-auto">
-                <div className="flex items-center flex-shrink-0 px-6 py-5 border-b border-gray-200">
-                    <h1 className="text-xl font-bold text-indigo-600">
+            <div className="flex flex-col flex-grow pt-5 bg-white border-r overflow-y-auto">
+                <div className="flex items-center flex-shrink-0 px-6 mb-8">
+                    <Package className="h-8 w-8 text-primary" />
+                    <span className="ml-3 text-xl font-bold text-gray-900 font-heading">
                         Asset Manager
-                    </h1>
+                    </span>
                 </div>
-                <div className="mt-5 flex-grow flex flex-col">
-                    <nav className="flex-1 px-3 space-y-1">
-                        {navigation.map((item) => {
-                            const isActive = pathname === item.href || pathname?.startsWith(item.href + "/");
-                            return (
-                                <Link
-                                    key={item.name}
-                                    href={item.href}
+                <nav className="flex-1 px-4 space-y-2">
+                    {navigation.map((item) => {
+                        const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+                        return (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className={cn(
+                                    "group flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer",
+                                    isActive
+                                        ? "bg-primary text-white shadow-md"
+                                        : "text-gray-700 hover:bg-blue-50 hover:text-primary"
+                                )}
+                            >
+                                <item.icon
                                     className={cn(
+                                        "mr-3 h-5 w-5 flex-shrink-0 transition-colors duration-200",
                                         isActive
-                                            ? "bg-indigo-50 text-indigo-600"
-                                            : "text-gray-700 hover:bg-gray-50 hover:text-gray-900",
-                                        "group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors"
+                                            ? "text-white"
+                                            : "text-gray-400 group-hover:text-primary"
                                     )}
-                                >
-                                    <item.icon
-                                        className={cn(
-                                            isActive ? "text-indigo-600" : "text-gray-400 group-hover:text-gray-500",
-                                            "mr-3 flex-shrink-0 h-5 w-5"
-                                        )}
-                                        aria-hidden="true"
-                                    />
-                                    {item.name}
-                                </Link>
-                            );
-                        })}
-                    </nav>
+                                />
+                                {item.name}
+                            </Link>
+                        );
+                    })}
+                </nav>
+                <div className="flex-shrink-0 p-4 border-t">
+                    <p className="text-xs text-gray-500 text-center">
+                        Fixed Asset Management System
+                    </p>
+                    <p className="text-xs text-gray-400 text-center mt-1">
+                        v1.0.0
+                    </p>
                 </div>
             </div>
         </div>

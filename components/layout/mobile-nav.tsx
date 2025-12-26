@@ -3,70 +3,106 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import {
+    Menu,
     LayoutDashboard,
     Package,
-    ArrowLeftRight,
+    ArrowRightLeft,
     Settings,
+    X,
 } from "lucide-react";
 
 const navigation = [
-    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Assets", href: "/dashboard/assets", icon: Package },
-    { name: "Operations", href: "/dashboard/operations", icon: ArrowLeftRight },
-    { name: "Settings", href: "/dashboard/settings", icon: Settings },
+    {
+        name: "Dashboard",
+        href: "/dashboard",
+        icon: LayoutDashboard,
+    },
+    {
+        name: "Assets",
+        href: "/dashboard/assets",
+        icon: Package,
+    },
+    {
+        name: "Operations",
+        href: "/dashboard/operations",
+        icon: ArrowRightLeft,
+    },
+    {
+        name: "Settings",
+        href: "/dashboard/settings",
+        icon: Settings,
+    },
 ];
 
 export function MobileNav() {
-    const [isOpen, setIsOpen] = useState(false);
+    const [open, setOpen] = useState(false);
     const pathname = usePathname();
 
     return (
         <div className="md:hidden">
-            <div className="flex items-center justify-between px-4 py-3 bg-white border-b border-gray-200">
-                <h1 className="text-lg font-bold text-indigo-600">Asset Manager</h1>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Toggle menu"
-                >
-                    {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                </Button>
-            </div>
-
-            {isOpen && (
-                <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200">
-                    {navigation.map((item) => {
-                        const isActive = pathname === item.href || pathname?.startsWith(item.href + "/");
-                        return (
-                            <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setIsOpen(false)}
-                                className={cn(
-                                    isActive
-                                        ? "bg-indigo-50 text-indigo-600"
-                                        : "text-gray-700 hover:bg-gray-50 hover:text-gray-900",
-                                    "group flex items-center px-3 py-2 text-base font-medium rounded-md"
-                                )}
-                            >
-                                <item.icon
-                                    className={cn(
-                                        isActive ? "text-indigo-600" : "text-gray-400",
-                                        "mr-3 flex-shrink-0 h-6 w-6"
-                                    )}
-                                    aria-hidden="true"
-                                />
-                                {item.name}
-                            </Link>
-                        );
-                    })}
-                </div>
-            )}
+            <Sheet open={open} onOpenChange={setOpen}>
+                <SheetTrigger asChild>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="md:hidden"
+                    >
+                        <Menu className="h-6 w-6" />
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-64 p-0">
+                    <div className="flex flex-col h-full">
+                        <div className="flex items-center justify-between p-6 border-b">
+                            <div className="flex items-center">
+                                <Package className="h-6 w-6 text-primary" />
+                                <span className="ml-2 text-lg font-bold text-gray-900 font-heading">
+                                    Asset Manager
+                                </span>
+                            </div>
+                        </div>
+                        <nav className="flex-1 px-4 py-6 space-y-2">
+                            {navigation.map((item) => {
+                                const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+                                return (
+                                    <Link
+                                        key={item.name}
+                                        href={item.href}
+                                        onClick={() => setOpen(false)}
+                                        className={cn(
+                                            "group flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer",
+                                            isActive
+                                                ? "bg-primary text-white shadow-md"
+                                                : "text-gray-700 hover:bg-blue-50 hover:text-primary"
+                                        )}
+                                    >
+                                        <item.icon
+                                            className={cn(
+                                                "mr-3 h-5 w-5 flex-shrink-0 transition-colors duration-200",
+                                                isActive
+                                                    ? "text-white"
+                                                    : "text-gray-400 group-hover:text-primary"
+                                            )}
+                                        />
+                                        {item.name}
+                                    </Link>
+                                );
+                            })}
+                        </nav>
+                        <div className="flex-shrink-0 p-4 border-t">
+                            <p className="text-xs text-gray-500 text-center">
+                                Fixed Asset Management System
+                            </p>
+                            <p className="text-xs text-gray-400 text-center mt-1">
+                                v1.0.0
+                            </p>
+                        </div>
+                    </div>
+                </SheetContent>
+            </Sheet>
         </div>
     );
 }
