@@ -119,7 +119,7 @@ export function AssetTable() {
                     />
                 </div>
                 <Select
-                    value={statusFilter}
+                    value={statusFilter || undefined}
                     onValueChange={(value) => {
                         setStatusFilter(value);
                         setPage(1);
@@ -129,7 +129,6 @@ export function AssetTable() {
                         <SelectValue placeholder="All Statuses" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="">All Statuses</SelectItem>
                         <SelectItem value={AssetStatus.AVAILABLE}>Available</SelectItem>
                         <SelectItem value={AssetStatus.IN_USE}>In Use</SelectItem>
                         <SelectItem value={AssetStatus.MAINTENANCE}>Maintenance</SelectItem>
@@ -137,7 +136,7 @@ export function AssetTable() {
                     </SelectContent>
                 </Select>
                 <Select
-                    value={typeFilter}
+                    value={typeFilter || undefined}
                     onValueChange={(value) => {
                         setTypeFilter(value);
                         setPage(1);
@@ -147,7 +146,6 @@ export function AssetTable() {
                         <SelectValue placeholder="All Types" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="">All Types</SelectItem>
                         {assetTypes.map((type) => (
                             <SelectItem key={type.id} value={type.id.toString()}>
                                 {type.name}
