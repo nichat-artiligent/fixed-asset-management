@@ -25,9 +25,9 @@ interface RecentActivityTableProps {
 export function RecentActivityTable({ transactions }: RecentActivityTableProps) {
     if (transactions.length === 0) {
         return (
-            <Card>
+            <Card className="shadow-md border-0">
                 <CardHeader>
-                    <CardTitle>Recent Activity</CardTitle>
+                    <CardTitle className="font-heading">Recent Activity</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="text-gray-600 text-center py-8">No recent activity</p>
@@ -37,9 +37,9 @@ export function RecentActivityTable({ transactions }: RecentActivityTableProps) 
     }
 
     return (
-        <Card>
+        <Card className="shadow-md border-0">
             <CardHeader>
-                <CardTitle>Recent Activity</CardTitle>
+                <CardTitle className="font-heading">Recent Activity</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="overflow-x-auto">
@@ -55,13 +55,16 @@ export function RecentActivityTable({ transactions }: RecentActivityTableProps) 
                         </TableHeader>
                         <TableBody>
                             {transactions.map((transaction) => (
-                                <TableRow key={transaction.id}>
+                                <TableRow
+                                    key={transaction.id}
+                                    className="hover:bg-gray-50 transition-colors duration-150"
+                                >
                                     <TableCell className="text-sm">
                                         {formatDateTime(transaction.date)}
                                     </TableCell>
                                     <TableCell>
                                         <span
-                                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${transaction.action === "CHECK_OUT"
+                                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium transition-colors duration-150 ${transaction.action === "CHECK_OUT"
                                                     ? "bg-blue-100 text-blue-800"
                                                     : "bg-green-100 text-green-800"
                                                 }`}
@@ -72,7 +75,7 @@ export function RecentActivityTable({ transactions }: RecentActivityTableProps) 
                                     <TableCell>
                                         <Link
                                             href={`/dashboard/assets/${transaction.asset.id}`}
-                                            className="text-blue-600 hover:underline"
+                                            className="text-primary hover:text-primary/80 hover:underline transition-colors duration-150 font-medium"
                                         >
                                             {transaction.asset.code}
                                         </Link>

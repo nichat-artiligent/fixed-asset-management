@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Sarabun } from "next/font/google";
+import { Poppins, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 
-const inter = Inter({
+const poppins = Poppins({
+    weight: ["400", "500", "600", "700"],
     subsets: ["latin"],
-    variable: "--font-inter",
+    variable: "--font-poppins",
+    display: "swap",
 });
 
-const sarabun = Sarabun({
+const openSans = Open_Sans({
     weight: ["300", "400", "500", "600", "700"],
-    subsets: ["latin", "thai"],
-    variable: "--font-sarabun",
+    subsets: ["latin"],
+    variable: "--font-open-sans",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -26,7 +29,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="th">
-            <body className={`${inter.variable} ${sarabun.variable} font-sans antialiased`}>
+            <body className={`${poppins.variable} ${openSans.variable} font-sans antialiased`}>
                 {children}
                 <Toaster position="top-right" richColors />
             </body>

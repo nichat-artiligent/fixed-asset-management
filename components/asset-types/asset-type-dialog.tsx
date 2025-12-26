@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -30,6 +31,7 @@ export function AssetTypeDialog({
     assetType,
     onSuccess,
 }: AssetTypeDialogProps) {
+    const router = useRouter();
     const [name, setName] = useState(assetType?.name || "");
     const [description, setDescription] = useState(assetType?.description || "");
     const [isLoading, setIsLoading] = useState(false);
@@ -51,6 +53,7 @@ export function AssetTypeDialog({
                 setName("");
                 setDescription("");
                 onSuccess?.();
+                router.refresh();
             } else {
                 toast.error(result.error || "An error occurred");
             }
@@ -66,7 +69,7 @@ export function AssetTypeDialog({
             <DialogContent className="sm:max-w-[425px]">
                 <form onSubmit={handleSubmit}>
                     <DialogHeader>
-                        <DialogTitle>
+                        <DialogTitle className="font-heading text-xl">
                             {assetType ? "Edit Asset Type" : "Add Asset Type"}
                         </DialogTitle>
                         <DialogDescription>
@@ -86,6 +89,7 @@ export function AssetTypeDialog({
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="e.g., Laptop, Monitor, Furniture"
                                 required
+                                className="transition-all duration-150 focus:ring-2 focus:ring-primary"
                             />
                         </div>
                         <div className="grid gap-2">
@@ -94,8 +98,9 @@ export function AssetTypeDialog({
                                 id="description"
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
-                                placeholder="Brief description of this asset type"
+                                placeholder="Brief description of this asset type..."
                                 rows={3}
+                                className="transition-all duration-150 focus:ring-2 focus:ring-primary"
                             />
                         </div>
                     </div>
@@ -105,10 +110,15 @@ export function AssetTypeDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                             disabled={isLoading}
+                            className="transition-all duration-150"
                         >
                             Cancel
                         </Button>
-                        <Button type="submit" disabled={isLoading}>
+                        <Button
+                            type="submit"
+                            disabled={isLoading}
+                            className="shadow-md transition-all duration-150"
+                        >
                             {isLoading ? "Saving..." : assetType ? "Update" : "Create"}
                         </Button>
                     </DialogFooter>

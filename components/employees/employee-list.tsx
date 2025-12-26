@@ -25,6 +25,7 @@ import { getEmployees, deleteEmployee } from "@/lib/actions/employees";
 import { toast } from "sonner";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import { Employee } from "@prisma/client";
+import { TableSkeleton } from "@/components/skeletons/table-skeleton";
 
 type EmployeeWithCount = Employee & {
     _count: {
@@ -88,36 +89,39 @@ export function EmployeeList() {
         <div>
             <div className="flex justify-between items-center mb-6">
                 <div>
-                    <h2 className="text-lg font-semibold text-gray-900">Employees</h2>
-                    <p className="text-sm text-gray-600">Manage employee records</p>
+                    <h2 className="text-2xl font-bold text-gray-900 font-heading">Employees</h2>
+                    <p className="text-sm text-gray-600 mt-1">Manage employee records</p>
                 </div>
-                <Button onClick={handleAdd}>
+                <Button onClick={handleAdd} className="shadow-md">
                     <Plus className="h-4 w-4 mr-2" />
                     Add Employee
                 </Button>
             </div>
 
             {isLoading ? (
-                <div className="text-center py-8 text-gray-500">Loading...</div>
+                <TableSkeleton rows={5} columns={4} />
             ) : employees.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-12 text-gray-500 bg-white rounded-lg border">
                     No employees found. Create one to get started.
                 </div>
             ) : (
-                <div className="border rounded-lg overflow-hidden">
+                <div className="border rounded-lg overflow-hidden shadow-md bg-white">
                     <Table>
                         <TableHeader>
-                            <TableRow>
-                                <TableHead>Name</TableHead>
-                                <TableHead>Email</TableHead>
-                                <TableHead>Department</TableHead>
-                                <TableHead className="text-right">Transactions</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
+                            <TableRow className="bg-gray-50">
+                                <TableHead className="font-semibold">Name</TableHead>
+                                <TableHead className="font-semibold">Email</TableHead>
+                                <TableHead className="font-semibold">Department</TableHead>
+                                <TableHead className="text-right font-semibold">Transactions</TableHead>
+                                <TableHead className="text-right font-semibold">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {employees.map((employee) => (
-                                <TableRow key={employee.id}>
+                                <TableRow
+                                    key={employee.id}
+                                    className="hover:bg-gray-50 transition-colors duration-150"
+                                >
                                     <TableCell className="font-medium">
                                         {employee.firstName} {employee.lastName}
                                     </TableCell>
@@ -126,7 +130,9 @@ export function EmployeeList() {
                                         {employee.department || "-"}
                                     </TableCell>
                                     <TableCell className="text-right">
-                                        {employee._count.transactions}
+                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            {employee._count.transactions}
+                                        </span>
                                     </TableCell>
                                     <TableCell className="text-right">
                                         <div className="flex justify-end gap-2">
@@ -134,6 +140,7 @@ export function EmployeeList() {
                                                 variant="ghost"
                                                 size="icon"
                                                 onClick={() => handleEdit(employee)}
+                                                className="hover:bg-blue-50 transition-colors duration-150"
                                             >
                                                 <Pencil className="h-4 w-4" />
                                             </Button>
@@ -141,6 +148,7 @@ export function EmployeeList() {
                                                 variant="ghost"
                                                 size="icon"
                                                 onClick={() => handleDeleteClick(employee)}
+                                                className="hover:bg-red-50 transition-colors duration-150"
                                             >
                                                 <Trash2 className="h-4 w-4 text-red-600" />
                                             </Button>
@@ -163,7 +171,7 @@ export function EmployeeList() {
             <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                        <AlertDialogTitle className="font-heading">Are you absolutely sure?</AlertDialogTitle>
                         <AlertDialogDescription>
                             {employeeToDelete && employeeToDelete._count.transactions > 0 ? (
                                 <span className="text-red-600 font-medium">

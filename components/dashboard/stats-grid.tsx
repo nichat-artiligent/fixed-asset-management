@@ -23,6 +23,7 @@ export function StatsGrid({ stats }: StatsGridProps) {
             color: "text-gray-600",
             bgColor: "bg-gray-100",
             href: "/dashboard/assets",
+            gradient: "from-gray-50 to-gray-100",
         },
         {
             title: "Available",
@@ -31,6 +32,7 @@ export function StatsGrid({ stats }: StatsGridProps) {
             color: "text-emerald-600",
             bgColor: "bg-emerald-100",
             href: "/dashboard/assets?status=AVAILABLE",
+            gradient: "from-emerald-50 to-emerald-100",
         },
         {
             title: "In Use",
@@ -39,6 +41,7 @@ export function StatsGrid({ stats }: StatsGridProps) {
             color: "text-blue-600",
             bgColor: "bg-blue-100",
             href: "/dashboard/assets?status=IN_USE",
+            gradient: "from-blue-50 to-blue-100",
         },
         {
             title: "Maintenance",
@@ -47,6 +50,7 @@ export function StatsGrid({ stats }: StatsGridProps) {
             color: "text-amber-600",
             bgColor: "bg-amber-100",
             href: "/dashboard/assets?status=MAINTENANCE",
+            gradient: "from-amber-50 to-amber-100",
         },
     ];
 
@@ -54,15 +58,15 @@ export function StatsGrid({ stats }: StatsGridProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {cards.map((card) => (
                 <Link key={card.title} href={card.href}>
-                    <Card className="hover:shadow-lg transition-shadow cursor-pointer">
-                        <CardContent className="p-6">
+                    <Card className="cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-0 shadow-md">
+                        <CardContent className={`p-6 bg-gradient-to-br ${card.gradient}`}>
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="text-sm font-medium text-gray-600">{card.title}</p>
-                                    <p className="text-3xl font-bold text-gray-900 mt-2">{card.value}</p>
+                                    <p className="text-sm font-medium text-gray-600 mb-1">{card.title}</p>
+                                    <p className="text-4xl font-bold text-gray-900 font-heading">{card.value}</p>
                                 </div>
-                                <div className={`p-3 rounded-lg ${card.bgColor}`}>
-                                    <card.icon className={`h-6 w-6 ${card.color}`} />
+                                <div className={`p-4 rounded-xl ${card.bgColor} shadow-sm`}>
+                                    <card.icon className={`h-7 w-7 ${card.color}`} />
                                 </div>
                             </div>
                         </CardContent>

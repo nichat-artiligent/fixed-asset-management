@@ -20,6 +20,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { StatusBadge } from "@/components/status-badge";
+import { TableSkeleton } from "@/components/skeletons/table-skeleton";
 import { getAssets } from "@/lib/actions/assets";
 import { getAssetTypes } from "@/lib/actions/asset-types";
 import { toast } from "sonner";
@@ -96,10 +97,10 @@ export function AssetTable() {
         <div>
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
                 <div>
-                    <h2 className="text-lg font-semibold text-gray-900">Asset Inventory</h2>
-                    <p className="text-sm text-gray-600">Manage and track all assets</p>
+                    <h2 className="text-2xl font-bold text-gray-900 font-heading">Asset Inventory</h2>
+                    <p className="text-sm text-gray-600 mt-1">Manage and track all assets</p>
                 </div>
-                <Button onClick={() => router.push("/dashboard/assets/new")}>
+                <Button onClick={() => router.push("/dashboard/assets/new")} className="shadow-md">
                     <Plus className="h-4 w-4 mr-2" />
                     Add Asset
                 </Button>
@@ -156,30 +157,30 @@ export function AssetTable() {
             </div>
 
             {isLoading ? (
-                <div className="text-center py-8 text-gray-500">Loading...</div>
+                <TableSkeleton rows={10} columns={6} />
             ) : assets.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-12 text-gray-500 bg-white rounded-lg border">
                     No assets found. Add one to get started.
                 </div>
             ) : (
                 <>
-                    <div className="border rounded-lg overflow-hidden overflow-x-auto">
+                    <div className="border rounded-lg overflow-hidden shadow-md bg-white">
                         <Table>
                             <TableHeader>
-                                <TableRow>
-                                    <TableHead>Code</TableHead>
-                                    <TableHead>Name</TableHead>
-                                    <TableHead>Type</TableHead>
-                                    <TableHead>Serial No.</TableHead>
-                                    <TableHead>Status</TableHead>
-                                    <TableHead>Current Holder</TableHead>
+                                <TableRow className="bg-gray-50">
+                                    <TableHead className="font-semibold">Code</TableHead>
+                                    <TableHead className="font-semibold">Name</TableHead>
+                                    <TableHead className="font-semibold">Type</TableHead>
+                                    <TableHead className="font-semibold">Serial No.</TableHead>
+                                    <TableHead className="font-semibold">Status</TableHead>
+                                    <TableHead className="font-semibold">Current Holder</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {assets.map((asset) => (
                                     <TableRow
                                         key={asset.id}
-                                        className="cursor-pointer hover:bg-gray-50"
+                                        className="cursor-pointer hover:bg-blue-50 transition-colors duration-150"
                                         onClick={() => handleRowClick(asset.id)}
                                     >
                                         <TableCell className="font-medium">{asset.code}</TableCell>
@@ -201,7 +202,7 @@ export function AssetTable() {
                     </div>
 
                     {totalPages > 1 && (
-                        <div className="flex items-center justify-between mt-4">
+                        <div className="flex items-center justify-between mt-6">
                             <p className="text-sm text-gray-600">
                                 Page {page} of {totalPages}
                             </p>
@@ -211,8 +212,9 @@ export function AssetTable() {
                                     size="sm"
                                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                                     disabled={page === 1}
+                                    className="shadow-sm"
                                 >
-                                    <ChevronLeft className="h-4 w-4" />
+                                    <ChevronLeft className="h-4 w-4 mr-1" />
                                     Previous
                                 </Button>
                                 <Button
@@ -220,9 +222,10 @@ export function AssetTable() {
                                     size="sm"
                                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                     disabled={page === totalPages}
+                                    className="shadow-sm"
                                 >
                                     Next
-                                    <ChevronRight className="h-4 w-4" />
+                                    <ChevronRight className="h-4 w-4 ml-1" />
                                 </Button>
                             </div>
                         </div>
