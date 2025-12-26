@@ -31,7 +31,12 @@ export function CheckInForm() {
     const [assets, setAssets] = useState<AssetWithRelations[]>([]);
     const [selectedAsset, setSelectedAsset] = useState<AssetWithRelations | null>(null);
 
-    const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState<{
+        assetId: string;
+        returnDate: string;
+        newStatus: AssetStatus;
+        notes: string;
+    }>({
         assetId: "",
         returnDate: new Date().toISOString().split("T")[0],
         newStatus: AssetStatus.AVAILABLE,
